@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sistema Escolar
 
-## Getting Started
+Sistema web escolar desenvolvido com **Next.js 16**, **React 19**, **TypeScript** e **Tailwind CSS 4**. Permite que alunos façam login, consultem notas, visualizem professores e acompanhem o calendário de aulas.
 
-First, run the development server:
+## Funcionalidades
+
+### Login do Aluno
+- O aluno informa sua **matrícula** (6 dígitos numéricos) e seu **nome** para acessar o sistema.
+- Validações são feitas antes do login: a matrícula precisa ter exatamente 6 números e o nome não pode estar vazio.
+
+### Painel do Aluno
+Após o login, o aluno acessa um painel com menu lateral (sidebar) contendo três seções:
+
+#### Notas
+- O aluno pode **lançar notas** informando a matéria e um valor de 0 a 10.
+- As notas são exibidas em uma tabela com o status automático:
+  - **Aprovado** (nota >= 7)
+  - **Reprovado** (nota < 7)
+
+#### Professores
+- Lista dos professores disponíveis com seus respectivos nomes e matérias:
+  - Prof. Ana Silva — Matemática
+  - Prof. Carlos Lima — Português
+  - Prof. Beatriz Souza — História
+  - Prof. Diego Rocha — Física
+
+#### Calendário de Aulas
+- Grade semanal com os horários das aulas de segunda a sexta-feira.
+
+### Logout
+- O aluno pode sair do sistema a qualquer momento pelo botão "Sair" no menu lateral.
+
+## Tecnologias Utilizadas
+
+- [Next.js 16](https://nextjs.org/) — Framework React para aplicações web
+- [React 19](https://react.dev/) — Biblioteca para interfaces de usuário
+- [TypeScript](https://www.typescriptlang.org/) — Tipagem estática para JavaScript
+- [Tailwind CSS 4](https://tailwindcss.com/) — Framework CSS utilitário
+
+## Como Rodar o Projeto
+
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org/) (versão 18 ou superior)
+- npm (incluso com o Node.js)
+
+### Instalação
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Clone o repositório
+git clone https://github.com/tiagostnz/sistema-escolar.git
+
+# Entre na pasta do projeto
+cd sistema-escolar
+
+# Instale as dependências
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Executando
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Modo de desenvolvimento
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 
-## Learn More
+### Outros Comandos
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Gerar build de produção
+npm run build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Rodar build de produção
+npm start
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Verificar erros de código
+npm run lint
+```
 
-## Deploy on Vercel
+## Estrutura do Projeto
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+sistema-escolar/
+├── app/
+│   ├── favicon.ico        # Ícone da aba do navegador
+│   ├── globals.css        # Estilos globais (Tailwind CSS)
+│   ├── layout.tsx         # Layout principal da aplicação
+│   └── page.tsx           # Página principal (login + painel)
+├── public/                # Arquivos estáticos
+├── next.config.ts         # Configuração do Next.js
+├── package.json           # Dependências e scripts
+├── tsconfig.json          # Configuração do TypeScript
+└── postcss.config.mjs     # Configuração do PostCSS
+```
