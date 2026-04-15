@@ -1,5 +1,8 @@
 "use client";
 import { useState } from "react";
+import Input from "@/components/ui/Input";
+import Button from "@/components/ui/Button";
+import PageTitle from "@/components/ui/PageTitle";
 
 type Nota = { materia: string; valor: number };
 
@@ -18,15 +21,14 @@ export default function NotasPage() {
 
   return (
     <div>
-      <h2 className="mb-4 text-lg font-bold">Lançar Notas</h2>
+      <PageTitle>Lançar Notas</PageTitle>
       <div className="mb-4 flex gap-2">
-        <input
+        <Input
           placeholder="Matéria"
           value={materia}
           onChange={(e) => setMateria(e.target.value)}
-          className="rounded border p-2"
         />
-        <input
+        <Input
           placeholder="Nota (0-10)"
           type="number"
           min={0}
@@ -34,14 +36,11 @@ export default function NotasPage() {
           step={0.1}
           value={valorNota}
           onChange={(e) => setValorNota(e.target.value)}
-          className="w-28 rounded border p-2"
+          className="w-28"
         />
-        <button
-          onClick={addNota}
-          className="rounded bg-blue-600 px-4 text-white hover:bg-blue-700"
-        >
+        <Button onClick={addNota} className="px-4">
           Adicionar
-        </button>
+        </Button>
       </div>
       {notas.length > 0 && (
         <table className="w-full max-w-md border-collapse">

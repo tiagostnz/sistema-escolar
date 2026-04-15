@@ -1,3 +1,6 @@
+import Card from "@/components/ui/Card";
+import PageTitle from "@/components/ui/PageTitle";
+
 const calendario = [
   { dia: "Segunda", aulas: ["Matemática 08:00", "Português 10:00"] },
   { dia: "Terça", aulas: ["História 08:00", "Física 10:00"] },
@@ -9,17 +12,17 @@ const calendario = [
 export default function CalendarioPage() {
   return (
     <div>
-      <h2 className="mb-4 text-lg font-bold">Calendário de Aulas</h2>
+      <PageTitle>Calendário de Aulas</PageTitle>
       <div className="grid gap-3">
         {calendario.map((d, i) => (
-          <div key={i} className="rounded border p-3">
+          <Card key={i}>
             <strong>{d.dia}</strong>
             <ul className="ml-4 mt-1 list-disc text-sm">
               {d.aulas.map((a, j) => (
                 <li key={j}>{a}</li>
               ))}
             </ul>
-          </div>
+          </Card>
         ))}
       </div>
     </div>

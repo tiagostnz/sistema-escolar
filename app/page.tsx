@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Input from "@/components/ui/Input";
+import Button from "@/components/ui/Button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -23,29 +25,28 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-100">
-      <div className="w-80 rounded-lg bg-white p-6 shadow">
-        <h1 className="mb-4 text-xl font-bold">Login do Aluno</h1>
-        <input
+    <div className="flex flex-1 items-center justify-center bg-black">
+      <div className="w-80 rounded-lg bg-zinc-900 p-6 shadow-lg ring-1 ring-yellow-400/30">
+        <h1 className="mb-4 text-2xl font-extrabold tracking-wide text-yellow-400 drop-shadow">
+          Login do Aluno
+        </h1>
+        <Input
           placeholder="Matrícula (6 dígitos)"
           value={matricula}
           onChange={(e) => setMatricula(e.target.value)}
           maxLength={6}
-          className="mb-3 w-full rounded border p-2"
+          className="mb-3 w-full border-zinc-700 bg-zinc-800 text-white placeholder-zinc-400"
         />
-        <input
+        <Input
           placeholder="Nome do aluno"
           value={nome}
           onChange={(e) => setNome(e.target.value)}
-          className="mb-3 w-full rounded border p-2"
+          className="mb-3 w-full border-zinc-700 bg-zinc-800 text-white placeholder-zinc-400"
         />
-        {erro && <p className="mb-2 text-sm text-red-500">{erro}</p>}
-        <button
-          onClick={login}
-          className="w-full rounded bg-blue-600 p-2 text-white hover:bg-blue-700"
-        >
+        {erro && <p className="mb-2 text-sm text-red-400">{erro}</p>}
+        <Button onClick={login} className="w-full p-2 font-semibold">
           Entrar
-        </button>
+        </Button>
       </div>
     </div>
   );

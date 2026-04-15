@@ -27,7 +27,12 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <div className="flex-1 flex flex-col">{children}</div>
+        <footer className="py-4 px-6 text-center text-sm text-gray-500 border-t border-gray-200">
+          Essa página é protegida por direitos legais do Tiago
+        </footer>
+      </body>
     </html>
   );
 }

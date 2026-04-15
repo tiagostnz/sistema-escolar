@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 
@@ -9,6 +9,30 @@ const links = [
   { href: "/dashboard/calendario", label: "Calendário" },
 ];
 
+type Aluno = { nome: string; matricula: string };
+
+// Cache para manter identidade estável entre leituras (exigência do useSyncExternalStore)
+let cachedRaw: string | null = null;
+let cachedAluno: Aluno | null = null;
+
+function getAlunoSnapshot(): Aluno | null {
+  const raw = localStorage.getItem("aluno");
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    cachedAluno = raw ? (JSON.parse(raw) as Aluno) : null;
+  }
+  return cachedAluno;
+}
+
+function getServerAlunoSnapshot(): Aluno | null {
+  return null;
+}
+
+function subscribeAluno(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+
 export default function DashboardLayout({
   children,
 }: {
@@ -16,26 +40,27 @@ export default function DashboardLayout({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [aluno, setAluno] = useState<{ nome: string; matricula: string } | null>(null);
+  const aluno = useSyncExternalStore(
+    subscribeAluno,
+    getAlunoSnapshot,
+    getServerAlunoSnapshot,
+  );
 
   useEffect(() => {
-    const dados = localStorage.getItem("aluno");
-    if (!dados) {
-      router.push("/");
-      return;
-    }
-    setAluno(JSON.parse(dados));
-  }, [router]);
+    if (!aluno) router.push("/");
+  }, [aluno, router]);
 
   function sair() {
     localStorage.removeItem("aluno");
+    cachedRaw = null;
+    cachedAluno = null;
     router.push("/");
   }
 
   if (!aluno) return null;
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex flex-1">
       <nav className="w-48 bg-zinc-800 p-4 text-white">
         <p className="mb-4 text-sm">Olá, {aluno.nome}</p>
         <p className="mb-4 text-xs text-zinc-400">Mat: {aluno.matricula}</p>
