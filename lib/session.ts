@@ -2,13 +2,18 @@ import "server-only";
 import { cookies } from "next/headers";
 import { encrypt, decrypt } from "./jwt";
 import type { SessionPayload } from "./definitions";
+import type { TipoUsuario } from "./users";
 
 const COOKIE = "session";
 const MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
-export async function createSession(matricula: string, nome: string) {
+export async function createSession(
+  matricula: string,
+  nome: string,
+  tipo: TipoUsuario,
+) {
   const expiresAt = new Date(Date.now() + MAX_AGE);
-  const token = await encrypt({ matricula, nome, expiresAt });
+  const token = await encrypt({ matricula, nome, tipo, expiresAt });
   const jar = await cookies();
   jar.set(COOKIE, token, {
     httpOnly: true,

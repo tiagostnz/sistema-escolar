@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { TipoUsuario } from "./users";
 
 export const MatriculaSchema = z
   .string()
@@ -25,9 +26,10 @@ export type CadastroInput = z.infer<typeof CadastroSchema>;
 export type SessionPayload = {
   matricula: string;
   nome: string;
+  tipo: TipoUsuario;
   expiresAt: Date;
 };
 
 export type ActionResult =
-  | { ok: true }
+  | { ok: true; tipo?: TipoUsuario }
   | { ok: false; error: string };

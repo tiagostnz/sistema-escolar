@@ -1,4 +1,4 @@
-"use client";
+                                                                                                                                                                                                                                                                      "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useTransition } from "react";
@@ -8,8 +8,8 @@ import { logout } from "@/app/actions/auth";
 const links = [
   { href: "/dashboard/notas", label: "Notas" },
   { href: "/dashboard/anotacoes", label: "Anotações" },
-  { href: "/dashboard/professores", label: "Professores" },
-  { href: "/dashboard/calendario", label: "Calendário" },
+  { href: "/dashboard/avisos", label: "Avisos" },
+  { href: "/dashboard/calendario", label: "Aulas e Professores" },
 ];
 
 export default function DashboardNav({

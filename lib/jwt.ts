@@ -20,6 +20,7 @@ export async function decrypt(token?: string): Promise<SessionPayload | null> {
     return {
       matricula: payload.matricula as string,
       nome: payload.nome as string,
+      tipo: (payload.tipo as SessionPayload["tipo"]) ?? "aluno",
       expiresAt: new Date(payload.expiresAt as string),
     };
   } catch {

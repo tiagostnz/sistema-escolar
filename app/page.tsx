@@ -55,7 +55,13 @@ export default function LoginPage() {
         return;
       }
       toast.success(modo === "entrar" ? "Bem-vindo!" : "Conta criada!");
-      router.push("/dashboard/notas");
+      const destino =
+        result.tipo === "admin"
+          ? "/admin/usuarios"
+          : result.tipo === "professor"
+            ? "/professor/notas"
+            : "/dashboard/notas";
+      router.push(destino);
       router.refresh();
     });
   }

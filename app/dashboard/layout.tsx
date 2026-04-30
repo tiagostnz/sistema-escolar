@@ -9,6 +9,7 @@ export default async function DashboardLayout({
 }) {
   const session = await getSession();
   if (!session) redirect("/");
+  if (session.tipo !== "aluno") redirect("/professor/notas");
 
   return (
     <div className="flex flex-1">

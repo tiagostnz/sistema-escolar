@@ -21,8 +21,8 @@ export async function login(input: LoginInput): Promise<ActionResult> {
   if (!user || user.senhaHash !== senhaHash) {
     return { ok: false, error: "Matrícula ou senha inválida" };
   }
-  await createSession(user.matricula, user.nome);
-  return { ok: true };
+  await createSession(user.matricula, user.nome, user.tipo);
+  return { ok: true, tipo: user.tipo };
 }
 
 export async function cadastrar(input: CadastroInput): Promise<ActionResult> {
@@ -39,10 +39,11 @@ export async function cadastrar(input: CadastroInput): Promise<ActionResult> {
     matricula: parsed.data.matricula,
     nome: parsed.data.nome,
     senhaHash,
+    tipo: "aluno",
   });
   await writeUsers(users);
-  await createSession(parsed.data.matricula, parsed.data.nome);
-  return { ok: true };
+  await createSession(parsed.data.matricula, parsed.data.nome, "aluno");
+  return { ok: true, tipo: "aluno" };
 }
 
 export async function logout() {
